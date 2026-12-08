@@ -17,8 +17,6 @@ p{margin:0}
 .wrap{max-width:1120px;margin-inline:auto;position:relative;isolation:isolate}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .ph{background:rgba(156,243,255,.12);border-bottom:2px dashed var(--accent-2);padding:0 3px;border-radius:3px}
-
-/* intro */
 .intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;animation:introOut .7s ease 3.2s forwards}
 .intro.out{animation:introOut .6s ease forwards}
 .intro[hidden]{display:none}
@@ -39,8 +37,6 @@ p{margin:0}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .skip{position:absolute;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
 .skip:hover{color:var(--fg);border-color:var(--edge)}
-
-/* top bar and island */
 .topbar{position:fixed;z-index:50;left:0;right:0;top:max(12px,env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
 .topbar>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;padding:6px 14px 6px 10px;border-radius:99px;background:rgba(12,15,24,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
@@ -56,8 +52,6 @@ p{margin:0}
 .cta-pill:hover{border-color:var(--accent-2);box-shadow:0 0 22px rgba(156,243,255,.3)}
 @media(min-width:900px){.island{bottom:auto;top:max(12px,env(safe-area-inset-top,0px))}.cta-pill{display:inline-block}}
 @media(max-width:420px){.brand .nm{font-size:12px}}
-
-/* hero */
 .hero{position:relative;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));height:clamp(560px,calc(100svh - 8px),900px);overflow:hidden;isolation:isolate;--mx:50%;--my:45%;--px:0px}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx) var(--my),rgba(90,140,255,.32),transparent 38%),radial-gradient(ellipse at 50% 110%,rgba(156,243,255,.16),transparent 55%),linear-gradient(rgba(170,190,230,.06) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(170,190,230,.06) 1px,transparent 1px) 0 0/64px 64px,var(--bg);mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}
 .tick{position:absolute;width:22px;height:22px;border:0 solid var(--edge);top:78px}
@@ -88,8 +82,6 @@ p{margin:0}
 .hud .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);margin-right:8px;animation:blink 1.6s steps(2,jump-none) infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(max-width:760px){.hero{height:clamp(600px,calc(100svh - 8px),820px)}.hero-tag{top:15%;width:min(260px,70vw);left:20px}.hero-name{bottom:22%;font-size:clamp(3rem,17.5vw,7rem)}.hero-photo{height:64%}.hero-side,.hud,.tick{display:none}.hero-foot{bottom:84px}}
-
-/* sections */
 section{position:relative;padding-block:clamp(48px,8vw,96px)}
 section::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 60% at var(--gx,15%) 30%,rgba(90,140,255,.13),transparent 70%)}
 section:nth-of-type(even){--gx:85%}
@@ -208,8 +200,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
 .soc b{font-size:14px;font-weight:600}
 .soc small{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:420px){.socials{grid-template-columns:1fr}}
-
-/* AI assistant */
 .chat-fab{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;cursor:pointer;font:600 14px var(--font-body);color:#080B13;background:var(--chrome);border:0;border-radius:99px;padding:11px 18px;box-shadow:0 10px 30px -8px rgba(0,0,0,.8),0 0 24px rgba(156,243,255,.25);transition:transform .2s,box-shadow .2s}
 .chat-fab:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(0,0,0,.8),0 0 30px rgba(156,243,255,.45)}
 .chat-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -248,7 +238,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
 .chat-note{margin:8px 4px 0;font:10.5px var(--font-mono);color:var(--muted);text-align:center}
 @media(prefers-reduced-motion:reduce){.cm.typing span{animation:none}.chat-fab,.chat-form button{transition:none}}
 .msg input.sr,.msg input#botcheck{width:1px;height:1px;padding:0;border:0;left:0;top:0;opacity:0;pointer-events:none}
-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{animation-delay:1.2s;animation-duration:.4s}.intro-grid,.hud .dot,.boot .bar i{animation:none}.logo-wrap{animation:logoInSoft .5s ease both}.logo-wrap .shine{animation:none}.chip,.btn,.hero-photo{transition:none}}
 @keyframes logoInSoft{from{opacity:0}to{opacity:1}}
 </style></head>
@@ -286,14 +275,13 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     <p class="hero-tag"><i aria-hidden="true"></i><b>Senior computer engineering student.</b> I build across embedded systems, IoT, web development and networking.</p>
     <h1 class="hero-name" aria-label="Jazzmin Andres"><span aria-hidden="true">JAZZMIN</span><span aria-hidden="true">ANDRES</span></h1>
     <div class="hero-photo" id="heroPhoto">
-      <img id="photoImg" alt="Photo of Jazzmin Andres" hidden>
+      <img id="photoImg" hidden>
       <label class="photo-empty" id="photoEmpty" for="photoInput">
         <svg viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EFFA"/><stop offset=".5" stop-color="#6E7A92"/><stop offset=".55" stop-color="#2A3142"/><stop offset="1" stop-color="#0B0E16"/></linearGradient></defs><path d="M100 18c-27 0-45 20-45 50 0 22 10 40 24 49-40 12-67 40-71 143h184c-4-103-31-131-71-143 14-9 24-27 24-49 0-30-18-50-45-50z" fill="url(#sil)" stroke="rgba(190,210,255,.5)" stroke-width="1.5"/></svg>
-        <span class="photo-label">Your photo goes here<small>click to preview a picture</small></span>
       </label>
       <input class="sr" id="photoInput" type="file" accept="image/*">
     </div>
-    <div class="hero-side" aria-hidden="true"><span>BSCpE</span><span>DLSU–D</span><span>CLASS OF 2027</span></div>
+    <div class="hero-side" aria-hidden="true"><span>BSCpE</span><span>De La Salle University–Dasmariñas</span><span>CLASS OF 2027</span></div>
     <div class="hero-foot"></div>
   </div>
 
@@ -335,12 +323,12 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
       <button type="button" data-f="cloud" aria-pressed="false">cloud</button>
     </div>
     <div class="grid" id="grid">
-      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul></article>
-      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas.</p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul></article>
-      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller.</p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul></article>
-      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD.</p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul></article>
-      <article class="chip" data-cat="cloud" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-005 · CLOUD</div><h3>Azure Cloud Infrastructure</h3><ul class="hl"><li>Azure Storage Account</li><li>Blob storage and containers</li><li>Data access management</li><li>SAS permissions</li><li>Cloud storage configuration</li></ul><ul class="tags"><li>Azure</li><li>Blob storage</li><li>SAS</li></ul></article>
-      <article class="chip" data-cat="web" style="--c:#C69A72"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-006 · WEB + DESIGN</div><h3>CeramiCoffee Website / Menu Design</h3><ul class="hl"><li>Coffee shop visual identity concept</li><li>Dark brown aesthetic</li><li>Typography and menu layout, with a database</li></ul><ul class="tags"><li>Web design</li><li>Menu design</li><li>Database</li></ul></article>
+      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot"></div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul></article>
+      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot"></div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas.</p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul></article>
+      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot"></div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller.</p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul></article>
+      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot"></div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD.</p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul></article>
+      <article class="chip" data-cat="cloud" style="--c:#7AA2FF"><span class="notch"></span><div class="shot"></div><div class="pn">JA-005 · CLOUD</div><h3>Azure Cloud Infrastructure</h3><ul class="hl"><li>Azure Storage Account</li><li>Blob storage and containers</li><li>Data access management</li><li>SAS permissions</li><li>Cloud storage configuration</li></ul><ul class="tags"><li>Azure</li><li>Blob storage</li><li>SAS</li></ul></article>
+      <article class="chip" data-cat="web" style="--c:#C69A72"><span class="notch"></span><div class="shot"></div><div class="pn">JA-006 · WEB + DESIGN</div><h3>CeramiCoffee Website / Menu Design</h3><ul class="hl"><li>Coffee shop visual identity concept</li><li>Dark brown aesthetic</li><li>Typography and menu layout, with a database</li></ul><ul class="tags"><li>Web design</li><li>Menu design</li><li>Database</li></ul></article>
     </div>
   </section>
 
@@ -362,11 +350,11 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
       <div>
         <h3 class="sub">Awards and certifications</h3>
         <div class="badges">
-          <div class="badge" style="--c:var(--solder)"><label class="medal pick" title="Click to add a picture"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add a picture for Champion"></label><div><b>Champion</b><span class="d">Database Race Competition</span></div></div>
-          <div class="badge" style="--c:#B7A6FF"><label class="medal pick" title="Click to add a picture"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add a picture for Best Capstone Project"></label><div><b>Best Capstone Project</b><span class="d">Grade 12, Rogationist College</span></div></div>
-          <div class="badge" style="--c:#7AA2FF"><label class="medal pick" title="Click to add a picture"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add a picture for Cisco Networking Academy"></label><div><b>Cisco Networking Academy</b><span class="d">Introduction to Networks</span></div></div>
-          <div class="badge" style="--c:var(--solder)"><label class="medal pick" title="Click to add a picture"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add a picture for Microchip University"></label><div><b>Microchip University</b><span class="d">Embedded Systems and PIC Programming</span></div></div>
-          <div class="badge" style="--c:#B7A6FF"><label class="medal pick" title="Click to add a picture"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add a picture for First Aid, CPR and DRRM"></label><div><b>First Aid, CPR and DRRM</b><span class="d">Basic preparedness training</span></div></div>
+          <div class="badge" style="--c:var(--solder)"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*"></label><div><b>Champion</b><span class="d">Database Race Competition</span></div></div>
+          <div class="badge" style="--c:#B7A6FF"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*"></label><div><b>Best Capstone Project</b><span class="d">Grade 12, Rogationist College</span></div></div>
+          <div class="badge" style="--c:#7AA2FF"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*"></label><div><b>Cisco Networking Academy</b><span class="d">Introduction to Networks</span></div></div>
+          <div class="badge" style="--c:var(--solder)"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*"></label><div><b>Microchip University</b><span class="d">Embedded Systems and PIC Programming</span></div></div>
+          <div class="badge" style="--c:#B7A6FF"><img alt="" hidden><span class="plus" aria-hidden="true">+</span><input class="sr" type="file" accept="image/*"></label><div><b>First Aid, CPR and DRRM</b><span class="d">Basic preparedness training</span></div></div>
         </div>
       </div>
     </div>
@@ -443,7 +431,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* pictures: put photos in an "images" folder, names below WITHOUT the extension (.jpg .png .jpeg .webp are tried) */
   var PHOTO_SRC   = 'images/me';
   var ALBUM_SRC   = ['images/album-1', 'images/album-2', 'images/album-3', 'images/album-4', 'images/album-5'];
   var AWARD_SRC   = ['images/award-champion', 'images/award-capstone', 'images/award-cisco', 'images/award-microchip', 'images/award-firstaid'];
@@ -560,14 +547,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
       try { navigator.clipboard.writeText(text).then(done, select); } catch (e) { select(); }
     });
   });
-
-  /* ---------- contact form: sends the message to your inbox without leaving the page ----------
-     OPTION A (recommended): get a free access key at web3forms.com (type jazzminandres@gmail.com, they email
-     you the key) and paste it into WEB3FORMS_KEY below.
-     OPTION B (no key): leave WEB3FORMS_KEY empty. The form then uses FormSubmit. The first message ever sent
-     makes FormSubmit email you a one-time "activate" link. Click it once, and after that every message
-     arrives in your inbox.
-     Works on your hosted site (Vercel). The sandbox inside claude.ai blocks outside requests, so test it there. */
   var WEB3FORMS_KEY = '2a520dd4-c98b-450f-b4b0-3a6a395176dd';
   var MY_EMAIL = 'jazzminandres@gmail.com';
   var form = document.getElementById('msgForm'), status = document.getElementById('msgStatus'), sendBtn = document.getElementById('sendBtn');
@@ -607,10 +586,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     }).then(function () { sendBtn.disabled = false; sendBtn.textContent = 'Send message'; });
   });
 
-  /* ---------- AI assistant ----------
-     It tries, in order: (1) the built-in Claude helper when viewed inside claude.ai, (2) your own AI function at
-     AI_ENDPOINT (see api/chat.js, uses your Anthropic key privately), and (3) the built-in answer engine below,
-     which always works with no setup and answers from the facts about Jazzmin. */
   var AI_ENDPOINT = '/api/chat';
   var SYSTEM = 'You are the assistant on Jazzmin Andres’s portfolio website. Answer visitors’ questions about Jazzmin using only the facts below. Keep answers short, friendly and in plain text (no markdown). If something is not covered, say you do not know and suggest emailing ' + MY_EMAIL + '. Never invent dates, grades, links or experience.\n\nFACTS:\n' +
     '- Senior BS Computer Engineering student at De La Salle University–Dasmariñas, expected graduation 2027. Based in Tagaytay City, Cavite, Philippines. Senior high: STEM at Rogationist College (2021 to 2023).\n' +
@@ -622,7 +597,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     '- Plans to start a Microsoft Azure certification in 2027, beginning with Azure Fundamentals (AZ-900).\n' +
     '- Contact: ' + MY_EMAIL + ', GitHub github.com/jazzminandres, LinkedIn linkedin.com/in/jazzminandres.';
 
-  /* ----- built-in answer engine: works offline, answers only from facts about Jazzmin ----- */
   var SUGGEST = ['Projects', 'Skills', 'Experience', 'Contact'];
   var KB = [
     { w: ['hi', 'hello', 'hey', 'yo', 'kumusta', 'good morning', 'good afternoon', 'good evening'], chips: true,
@@ -701,8 +675,6 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     if (best) return { text: best.a, chips: !!best.chips };
     return { text: 'I’m not sure about that one. I can help with Jazzmin’s projects, skills, education, roles, awards and contact details. For anything else, send her a message through the form at the bottom of this page.', chips: true };
   }
-
-  /* ----- chat window ----- */
   var chat = document.getElementById('chat'), fab = document.getElementById('chatFab'), log = document.getElementById('chatLog');
   var cform = document.getElementById('chatForm'), cinput = document.getElementById('chatInput'), csend = document.getElementById('chatSend');
   var history = [], busy = false, samplePromise = null, endpointDown = false;
