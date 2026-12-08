@@ -335,10 +335,10 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
       <button type="button" data-f="cloud" aria-pressed="false">cloud</button>
     </div>
     <div class="grid" id="grid">
-      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application. <span class="ph">[Add what your part was and how it performed.]</span></p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul></article>
-      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas. <span class="ph">[Add your role and features.]</span></p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul></article>
-      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller. <span class="ph">[Add how it senses the line and how it did on the track.]</span></p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul></article>
-      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD. <span class="ph">[Add the timing logic and the results.]</span></p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul></article>
+      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul></article>
+      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas.</p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul></article>
+      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller.</p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul></article>
+      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD.</p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul></article>
       <article class="chip" data-cat="cloud" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-005 · CLOUD</div><h3>Azure Cloud Infrastructure</h3><ul class="hl"><li>Azure Storage Account</li><li>Blob storage and containers</li><li>Data access management</li><li>SAS permissions</li><li>Cloud storage configuration</li></ul><ul class="tags"><li>Azure</li><li>Blob storage</li><li>SAS</li></ul></article>
       <article class="chip" data-cat="web" style="--c:#C69A72"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-006 · WEB + DESIGN</div><h3>CeramiCoffee Website / Menu Design</h3><ul class="hl"><li>Coffee shop visual identity concept</li><li>Dark brown aesthetic</li><li>Typography and menu layout, with a database</li></ul><ul class="tags"><li>Web design</li><li>Menu design</li><li>Database</li></ul></article>
     </div>
@@ -574,15 +574,21 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
   function say(t, err) { status.textContent = t; status.className = 'status-msg' + (err ? ' err' : ''); }
   function postJSON(url, data) {
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); });
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { j._http = r.status; return j; });
+      });
   }
   function sendMessage(email, message) {
-    if (WEB3FORMS_KEY) {
-      return postJSON('https://api.web3forms.com/submit', { access_key: WEB3FORMS_KEY, subject: 'New message from your portfolio', from_name: 'Portfolio contact form', email: email, message: message })
-        .then(function (j) { if (!j.success) throw new Error('rejected'); });
-    }
-    return postJSON('https://formsubmit.co/ajax/' + MY_EMAIL, { name: 'Portfolio visitor', email: email, message: message, _subject: 'New message from your portfolio', _captcha: 'false', _template: 'table' })
-      .then(function (j) { if (!(j.success === true || j.success === 'true')) throw new Error('rejected'); });
+    var req = WEB3FORMS_KEY
+      ? postJSON('https://api.web3forms.com/submit', { access_key: WEB3FORMS_KEY, subject: 'New message from your portfolio', from_name: 'Portfolio contact form', email: email, message: message })
+      : postJSON('https://formsubmit.co/ajax/' + MY_EMAIL, { name: 'Portfolio visitor', email: email, message: message, _subject: 'New message from your portfolio', _captcha: 'false', _template: 'table' });
+    return req.then(function (j) {
+      if (!(j.success === true || j.success === 'true')) {
+        var err = new Error('service said: ' + (j.message || ('HTTP ' + j._http)));
+        err.fromService = true;
+        throw err;
+      }
+    });
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -593,8 +599,11 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; say('');
     sendMessage(email, message).then(function () {
       form.reset(); say('Sent! Thank you, I’ll reply to your email soon.');
-    }).catch(function () {
-      say('Sorry, your message didn’t go through. Please try again in a moment.', true);
+    }).catch(function (err) {
+      console.error('Contact form failed:', err);
+      var debug = /[?&]debug/.test(location.search);
+      var why = err && err.fromService ? err.message : 'could not reach the mail service (blocked, offline, or viewed inside claude.ai)';
+      say('Sorry, your message didn’t go through. Please try again in a moment.' + (debug ? ' [debug: ' + why + ']' : ''), true);
     }).then(function () { sendBtn.disabled = false; sendBtn.textContent = 'Send message'; });
   });
 
