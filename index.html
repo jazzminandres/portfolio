@@ -210,23 +210,44 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
 @media(max-width:420px){.socials{grid-template-columns:1fr}}
 
 /* AI assistant */
-.chat-fab{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;cursor:pointer;font:600 14px var(--font-body);color:#080B13;background:var(--chrome);border:0;border-radius:99px;padding:11px 18px;box-shadow:0 10px 30px -8px rgba(0,0,0,.8),0 0 24px rgba(156,243,255,.25)}
+.chat-fab{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;cursor:pointer;font:600 14px var(--font-body);color:#080B13;background:var(--chrome);border:0;border-radius:99px;padding:11px 18px;box-shadow:0 10px 30px -8px rgba(0,0,0,.8),0 0 24px rgba(156,243,255,.25);transition:transform .2s,box-shadow .2s}
+.chat-fab:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(0,0,0,.8),0 0 30px rgba(156,243,255,.45)}
 .chat-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.chat{position:fixed;z-index:56;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(132px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 24px));height:min(520px,calc(100svh - 190px));display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:rgba(10,13,21,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge);box-shadow:0 24px 70px -20px #000,inset 0 1px 0 rgba(255,255,255,.16)}
+.chat{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right,0px));left:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 24px));height:min(620px,calc(100svh - 24px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px)));height:min(620px,calc(100dvh - 24px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px)));display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:rgba(9,12,20,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge);box-shadow:0 30px 80px -20px #000,0 0 50px -10px rgba(110,155,255,.35),inset 0 1px 0 rgba(255,255,255,.16)}
 .chat[hidden]{display:none}
-@media(min-width:900px){.chat-fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}.chat{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
-.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font:600 13px var(--font-display)}
-.chat-head small{display:block;font:400 11px var(--font-mono);color:var(--muted);margin-top:2px}
-.chat-close{background:none;border:1px solid var(--line);color:var(--fg);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
-.chat-log{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
-.cm{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.cm.me{justify-self:end;background:var(--chrome);color:#080B13}
-.cm.bot{justify-self:start;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-.chat-form input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);background:rgba(0,0,0,.45);border:1px solid var(--edge);border-radius:99px;padding:9px 14px}
-.chat-form button{font:600 14px var(--font-body);color:#080B13;background:var(--chrome);border:0;border-radius:99px;padding:0 16px;cursor:pointer}
-.chat-form button[disabled]{opacity:.5;cursor:wait}
-.chat-note{padding:0 14px 10px;font:11px var(--font-mono);color:var(--muted)}
+@media(min-width:900px){.chat-fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}.chat{bottom:calc(84px + env(safe-area-inset-bottom,0px));height:min(600px,calc(100svh - 110px - env(safe-area-inset-bottom,0px)));height:min(600px,calc(100dvh - 110px - env(safe-area-inset-bottom,0px)))}}
+@media(max-width:899px){.chat-fab.is-open{display:none}}
+.chat-head{flex:none;display:flex;align-items:center;gap:12px;padding:14px 14px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(122,162,255,.14),transparent)}
+.chat-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--chrome);color:#080B13;font:800 13px var(--font-display);box-shadow:0 0 18px rgba(156,243,255,.35)}
+.chat-title{flex:1;min-width:0;font:600 14.5px var(--font-display);line-height:1.2}
+.chat-title small{display:flex;align-items:center;gap:6px;font:400 11.5px var(--font-mono);color:var(--muted);margin-top:4px}
+.chat-title small i{width:7px;height:7px;border-radius:50%;background:#5CF2B0;box-shadow:0 0 8px #5CF2B0}
+.chat-close{flex:none;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);width:34px;height:34px;border-radius:50%;cursor:pointer;transition:background .2s,border-color .2s}
+.chat-close:hover{background:rgba(255,255,255,.12);border-color:var(--edge)}
+.chat-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(190,210,255,.28) transparent}
+.chat-log::-webkit-scrollbar{width:6px}.chat-log::-webkit-scrollbar-thumb{background:rgba(190,210,255,.28);border-radius:6px}
+.cm{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.me{align-self:flex-end;background:var(--chrome);color:#080B13;border-bottom-right-radius:6px}
+.cm.bot{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line);border-bottom-left-radius:6px}
+.cm.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.cm.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:cdot 1s infinite ease-in-out}
+.cm.typing span:nth-child(2){animation-delay:.15s}.cm.typing span:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:100%}
+.chat-chips button{font:500 12.5px var(--font-mono);color:var(--fg);background:rgba(122,162,255,.12);border:1px solid var(--edge);border-radius:99px;padding:6px 12px;cursor:pointer;transition:background .2s,border-color .2s}
+.chat-chips button:hover{background:rgba(122,162,255,.25);border-color:var(--accent-2)}
+.chat-foot{flex:none;border-top:1px solid var(--line);padding:10px 12px 10px;background:rgba(0,0,0,.25)}
+.chat-form{display:flex;gap:8px;align-items:center}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:rgba(0,0,0,.5);border:1px solid var(--edge);border-radius:99px;padding:11px 16px}
+.chat-form input::placeholder{color:#66718A}
+.chat-form button{flex:none;display:grid;place-items:center;width:44px;height:44px;color:#080B13;background:var(--chrome);border:0;border-radius:50%;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.chat-form button:hover{box-shadow:0 0 18px rgba(156,243,255,.45);transform:scale(1.05)}
+.chat-form button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chat-form button[disabled]{opacity:.45;cursor:wait;transform:none;box-shadow:none}
+.chat-note{margin:8px 4px 0;font:10.5px var(--font-mono);color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:reduce){.cm.typing span{animation:none}.chat-fab,.chat-form button{transition:none}}
+.msg input.sr,.msg input#botcheck{width:1px;height:1px;padding:0;border:0;left:0;top:0;opacity:0;pointer-events:none}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{animation-delay:1.2s;animation-duration:.4s}.intro-grid,.hud .dot,.boot .bar i{animation:none}.logo-wrap{animation:logoInSoft .5s ease both}.logo-wrap .shine{animation:none}.chip,.btn,.hero-photo{transition:none}}
 @keyframes logoInSoft{from{opacity:0}to{opacity:1}}
@@ -314,10 +335,10 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
       <button type="button" data-f="cloud" aria-pressed="false">cloud</button>
     </div>
     <div class="grid" id="grid">
-      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application. <span class="ph">[Add what your part was and how it performed.]</span></p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul><div class="plinks"><a href="https://github.com/jazzminandres">code ↗</a><span class="ph">[demo link]</span></div></article>
-      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas. <span class="ph">[Add your role and features.]</span></p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul><div class="plinks"><a href="https://github.com/jazzminandres">code ↗</a><span class="ph">[demo link]</span></div></article>
-      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller. <span class="ph">[Add how it senses the line and how it did on the track.]</span></p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul><div class="plinks"><a href="https://github.com/jazzminandres">code ↗</a></div></article>
-      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD. <span class="ph">[Add the timing logic and the results.]</span></p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul><div class="plinks"><a href="https://github.com/jazzminandres">code ↗</a><span class="ph">[report link]</span></div></article>
+      <article class="chip" data-cat="embedded web" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-001 · IOT + WEB</div><h3>SugAware</h3><p>An IoT-based blood glucose monitoring web application. <span class="ph">[Add what your part was and how it performed.]</span></p><ul class="tags"><li>PHP</li><li>MySQL</li><li>ESP32</li></ul></article>
+      <article class="chip" data-cat="web" style="--c:#9CF3FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-002 · WEB APP</div><h3>AniMeals</h3><p>A community-driven food ordering and delivery web application for De La Salle University–Dasmariñas. <span class="ph">[Add your role and features.]</span></p><ul class="tags"><li>Web app</li><li>Food delivery</li><li>DLSU-D</li></ul></article>
+      <article class="chip" data-cat="embedded" style="--c:#C7D2E6"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-003 · EMBEDDED</div><h3>Line Following Robot</h3><p>An autonomous robot designed around a PIC microcontroller. <span class="ph">[Add how it senses the line and how it did on the track.]</span></p><ul class="tags"><li>PIC microcontroller</li><li>Autonomous robot</li></ul></article>
+      <article class="chip" data-cat="circuits" style="--c:#B7A6FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-004 · DIGITAL DESIGN</div><h3>Traffic Light Controller</h3><p>A traffic light control system built on an Altera MAX II CPLD. <span class="ph">[Add the timing logic and the results.]</span></p><ul class="tags"><li>Altera MAX II</li><li>CPLD</li><li>Digital design</li></ul></article>
       <article class="chip" data-cat="cloud" style="--c:#7AA2FF"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-005 · CLOUD</div><h3>Azure Cloud Infrastructure</h3><ul class="hl"><li>Azure Storage Account</li><li>Blob storage and containers</li><li>Data access management</li><li>SAS permissions</li><li>Cloud storage configuration</li></ul><ul class="tags"><li>Azure</li><li>Blob storage</li><li>SAS</li></ul></article>
       <article class="chip" data-cat="web" style="--c:#C69A72"><span class="notch"></span><div class="shot">Add a photo or screenshot</div><div class="pn">JA-006 · WEB + DESIGN</div><h3>CeramiCoffee Website / Menu Design</h3><ul class="hl"><li>Coffee shop visual identity concept</li><li>Dark brown aesthetic</li><li>Typography and menu layout, with a database</li></ul><ul class="tags"><li>Web design</li><li>Menu design</li><li>Database</li></ul></article>
     </div>
@@ -380,12 +401,21 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
 </main>
 
 <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask AI</button>
-<section class="chat" id="chat" hidden aria-label="Ask about Jazzmin">
-  <div class="chat-head"><div>Ask about Jazzmin<small>AI assistant</small></div><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
-  <div class="chat-log" id="chatLog" aria-live="polite"></div>
-  <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="500" placeholder="Ask about my projects, skills..." aria-label="Your question" autocomplete="off"><button id="chatSend" type="submit">Send</button></form>
-  <p class="chat-note">AI can be wrong. For anything important, email me.</p>
-</section>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Ask about Jazzmin">
+  <div class="chat-head">
+    <span class="chat-av" aria-hidden="true">JA</span>
+    <div class="chat-title">Ask about Jazzmin<small><i aria-hidden="true"></i>Assistant · replies instantly</small></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+  <div class="chat-foot">
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" maxlength="500" placeholder="Ask about my projects, skills..." aria-label="Your question" autocomplete="off">
+      <button id="chatSend" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="chat-note">Answers come from the info on this site. For anything important, message me.</p>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -531,19 +561,28 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     });
   });
 
-  /* ---------- contact form: automatic email via Web3Forms ----------
-     1) Go to web3forms.com, enter jazzminandres@gmail.com, and copy the access key they email you.
-     2) Paste it below. Messages then land in your inbox automatically.
-     Needs the site hosted on your own domain (GitHub Pages, Netlify, Vercel...). Inside claude.ai the browser
-     blocks outside requests, so there it falls back to opening the visitor's email app. */
+  /* ---------- contact form: sends the message to your inbox without leaving the page ----------
+     OPTION A (recommended): get a free access key at web3forms.com (type jazzminandres@gmail.com, they email
+     you the key) and paste it into WEB3FORMS_KEY below.
+     OPTION B (no key): leave WEB3FORMS_KEY empty. The form then uses FormSubmit. The first message ever sent
+     makes FormSubmit email you a one-time "activate" link. Click it once, and after that every message
+     arrives in your inbox.
+     Works on your hosted site (Vercel). The sandbox inside claude.ai blocks outside requests, so test it there. */
   var WEB3FORMS_KEY = '';
   var MY_EMAIL = 'jazzminandres@gmail.com';
   var form = document.getElementById('msgForm'), status = document.getElementById('msgStatus'), sendBtn = document.getElementById('sendBtn');
   function say(t, err) { status.textContent = t; status.className = 'status-msg' + (err ? ' err' : ''); }
-  function viaMailApp(email, message, note) {
-    var body = message + '\n\nReply to: ' + email;
-    window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('Message from your portfolio') + '&body=' + encodeURIComponent(body);
-    say((note ? note + ' ' : '') + 'Opening your email app. If nothing opens, email ' + MY_EMAIL + ' directly.');
+  function postJSON(url, data) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); });
+  }
+  function sendMessage(email, message) {
+    if (WEB3FORMS_KEY) {
+      return postJSON('https://api.web3forms.com/submit', { access_key: WEB3FORMS_KEY, subject: 'New message from your portfolio', from_name: 'Portfolio contact form', email: email, message: message })
+        .then(function (j) { if (!j.success) throw new Error('rejected'); });
+    }
+    return postJSON('https://formsubmit.co/ajax/' + MY_EMAIL, { name: 'Portfolio visitor', email: email, message: message, _subject: 'New message from your portfolio', _captcha: 'false', _template: 'table' })
+      .then(function (j) { if (!(j.success === true || j.success === 'true')) throw new Error('rejected'); });
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -551,23 +590,19 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Enter a valid email so I can reply.', true); return; }
     if (!message) { say('Write a short message first.', true); return; }
     if (document.getElementById('botcheck').checked) { say('Sent. Thank you!'); return; }
-    if (!WEB3FORMS_KEY) { viaMailApp(email, message); return; }
-    sendBtn.disabled = true; say('Sending...');
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'New message from your portfolio', from_name: 'Portfolio contact form', email: email, message: message })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.success) throw new Error('rejected');
-      form.reset(); say('Sent. Thank you, I’ll reply soon.');
-    }).catch(function () { viaMailApp(email, message, 'Couldn’t send it automatically.'); })
-      .then(function () { sendBtn.disabled = false; });
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; say('');
+    sendMessage(email, message).then(function () {
+      form.reset(); say('Sent! Thank you, I’ll reply to your email soon.');
+    }).catch(function () {
+      say('Sorry, your message didn’t go through. Please try again in a moment.', true);
+    }).then(function () { sendBtn.disabled = false; sendBtn.textContent = 'Send message'; });
   });
 
   /* ---------- AI assistant ----------
-     Inside claude.ai it uses the built-in Claude helper. On your own hosting, deploy chat-function.js
-     (it keeps your Anthropic API key private) and put its URL in AI_ENDPOINT, e.g. '/api/chat'. */
-  var AI_ENDPOINT = '';
+     It tries, in order: (1) the built-in Claude helper when viewed inside claude.ai, (2) your own AI function at
+     AI_ENDPOINT (see api/chat.js, uses your Anthropic key privately), and (3) the built-in answer engine below,
+     which always works with no setup and answers from the facts about Jazzmin. */
+  var AI_ENDPOINT = '/api/chat';
   var SYSTEM = 'You are the assistant on Jazzmin Andres’s portfolio website. Answer visitors’ questions about Jazzmin using only the facts below. Keep answers short, friendly and in plain text (no markdown). If something is not covered, say you do not know and suggest emailing ' + MY_EMAIL + '. Never invent dates, grades, links or experience.\n\nFACTS:\n' +
     '- Senior BS Computer Engineering student at De La Salle University–Dasmariñas, expected graduation 2027. Based in Tagaytay City, Cavite, Philippines. Senior high: STEM at Rogationist College (2021 to 2023).\n' +
     '- Builds across embedded systems, IoT, web development and networking.\n' +
@@ -578,32 +613,144 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
     '- Plans to start a Microsoft Azure certification in 2027, beginning with Azure Fundamentals (AZ-900).\n' +
     '- Contact: ' + MY_EMAIL + ', GitHub github.com/jazzminandres, LinkedIn linkedin.com/in/jazzminandres.';
 
+  /* ----- built-in answer engine: works offline, answers only from facts about Jazzmin ----- */
+  var SUGGEST = ['Projects', 'Skills', 'Experience', 'Contact'];
+  var KB = [
+    { w: ['hi', 'hello', 'hey', 'yo', 'kumusta', 'good morning', 'good afternoon', 'good evening'], chips: true,
+      a: 'Hi! I can tell you about Jazzmin’s projects, skills, education, roles and awards, or how to contact her. What would you like to know?' },
+    { w: ['thanks', 'thank you', 'salamat', 'ty'], a: 'You’re welcome! Anything else you’d like to know about Jazzmin?' },
+    { w: ['bye', 'goodbye', 'see you'], a: 'Thanks for stopping by! If you’d like to work with Jazzmin, the message form at the bottom of this page goes straight to her inbox.' },
+    { w: ['who are you', 'are you ai', 'are you a bot', 'are you real', 'what are you', 'your name'],
+      a: 'I’m the assistant on Jazzmin’s portfolio. I answer from the information on this site, so for anything personal or time-sensitive, please message her directly.' },
+    { w: ['who is jazzmin', 'who is she', 'about jazzmin', 'about her', 'tell me about', 'introduce', 'yourself', 'background', 'overview', 'summary', 'describe'],
+      a: 'Jazzmin Andres is a senior BS Computer Engineering student at De La Salle University–Dasmariñas, expected to graduate in 2027, based in Tagaytay City, Cavite. She builds across embedded systems, IoT, web development and networking, and leads academic project teams.' },
+    { w: ['school', 'university', 'college', 'study', 'studying', 'degree', 'course she', 'program', 'graduate', 'graduation', 'education', 'dlsu', 'la salle', 'rogationist', 'senior high', 'stem', 'year level', 'major'], boost: 1,
+      a: 'Jazzmin is a senior BS Computer Engineering student at De La Salle University–Dasmariñas (2023 to present), with expected graduation in 2027. For senior high she studied STEM at Rogationist College (2021 to 2023).' },
+    { w: ['where does she live', 'where is she', 'where are you', 'located', 'location', 'based', 'tagaytay', 'cavite', 'philippines', 'live'],
+      a: 'Jazzmin is based in Tagaytay City, Cavite, Philippines.' },
+    { w: ['skill', 'tech stack', 'technologies', 'what can she do', 'strengths', 'expertise', 'good at', 'abilities', 'toolbox', 'stack'], boost: 1,
+      a: 'Jazzmin’s toolbox:\n• Languages: C, C++, Python, Java, PHP, JavaScript, HTML, SQL\n• Hardware: PIC microcontrollers, ESP32, Altera MAX II, PCB design\n• Tools: VS Code, MPLAB X IDE, XAMPP, MySQL, AutoCAD, 3D CAD modeling\n• Networking: configuration and troubleshooting, Cisco ITN\n• People skills: problem-solving, communication, adaptability, teamwork, leadership' },
+    { w: ['language', 'programming', 'code in', 'coding', 'python', 'java', 'javascript', 'php', 'html', 'sql', 'c++', 'c language', 'developer'], boost: 2,
+      a: 'Jazzmin programs in C, C++, Python, Java, PHP, JavaScript, HTML and SQL.' },
+    { w: ['hardware', 'embedded', 'microcontroller', 'pic', 'esp32', 'pcb', 'circuit', 'iot', 'sensor', 'internet of things', 'firmware'], boost: 2,
+      a: 'On the hardware side, Jazzmin works with PIC microcontrollers, ESP32 and Altera MAX II, and does PCB design. Her embedded and IoT projects include SugAware, the Line Following Robot and the Traffic Light Controller.' },
+    { w: ['arduino', 'raspberry'], boost: 3,
+      a: 'Arduino and Raspberry Pi aren’t listed in Jazzmin’s toolbox. She works with PIC microcontrollers, ESP32 and Altera MAX II. You can ask her about other boards through the message form.' },
+    { w: ['tool', 'software', 'ide', 'vs code', 'vscode', 'mplab', 'xampp', 'autocad', 'cad', '3d'], boost: 2,
+      a: 'Her tools include VS Code, MPLAB X IDE, XAMPP, MySQL, AutoCAD and 3D CAD modeling.' },
+    { w: ['network', 'networking', 'router', 'troubleshoot', 'configuration'], boost: 2,
+      a: 'For networking, Jazzmin does network configuration and troubleshooting, and completed the Cisco Networking Academy Introduction to Networks (ITN) course.' },
+    { w: ['database', 'data', 'query', 'queries', 'transformation', 'etl', 'analytics', 'db', 'mysql', 'sql'], boost: 2,
+      a: 'Jazzmin works with SQL queries, MySQL and database design. She has built ESP32 to PHP to MySQL pipelines for sensor data, worked with Azure Blob storage and SAS data access, and was Champion at a Database Race Competition. For details beyond that, you can message her through the form below.' },
+    { w: ['project', 'portfolio', 'built', 'build', 'made', 'work', 'works', 'top projects', 'what has she', 'created', 'make'],
+      a: 'Jazzmin’s projects:\n• SugAware: IoT blood glucose monitoring web app\n• AniMeals: food ordering and delivery web app for DLSU-D\n• Line Following Robot: built around a PIC microcontroller\n• Traffic Light Controller: on an Altera MAX II CPLD\n• Azure Cloud Infrastructure: storage accounts, Blob storage and SAS access\n• CeramiCoffee: coffee shop website and menu design with a database\nAsk about any of them for more.' },
+    { w: ['sugaware', 'sugar', 'glucose', 'diabetes', 'blood'], boost: 4,
+      a: 'SugAware is an IoT-based blood glucose monitoring web application, built with PHP, MySQL and an ESP32.' },
+    { w: ['animeals', 'food', 'delivery', 'ordering', 'restaurant'], boost: 4,
+      a: 'AniMeals is a community-driven food ordering and delivery web application for De La Salle University–Dasmariñas.' },
+    { w: ['robot', 'line following', 'line follower', 'autonomous', 'robotics'], boost: 4,
+      a: 'The Line Following Robot is an autonomous robot designed around a PIC microcontroller.' },
+    { w: ['traffic', 'traffic light', 'cpld', 'altera', 'max ii', 'intersection'], boost: 4,
+      a: 'The Traffic Light Controller is a traffic light control system built on an Altera MAX II CPLD.' },
+    { w: ['azure', 'cloud', 'blob', 'storage', 'sas', 'az 900', 'az900', 'microsoft', 'infrastructure'], boost: 4,
+      a: 'Azure Cloud Infrastructure covers Azure Storage Accounts, Blob storage and containers, data access management, SAS permissions and cloud storage configuration. Jazzmin also plans to start a Microsoft Azure certification in 2027, beginning with Azure Fundamentals (AZ-900).' },
+    { w: ['ceramicoffee', 'ceramic', 'coffee', 'menu', 'cafe', 'brown', 'typography', 'branding', 'identity'], boost: 4,
+      a: 'CeramiCoffee is a website and menu design project: a coffee shop visual identity concept with a dark brown aesthetic, typography and menu layout, backed by a database.' },
+    { w: ['role', 'roles', 'leadership', 'leader', 'lead', 'team leader', 'vice president', 'vp', 'organization', 'student org', 'committee', 'creatives', 'visual and performing', 'vpa', 'experience', 'experiences', 'extracurricular', 'officer'], boost: 1,
+      a: 'Jazzmin’s roles:\n• Academic project team leader (2023 to present)\n• Class vice president, BS Computer Engineering (2023 to present)\n• Visual and Performing Arts Production Unit, probationary member (2023 to 2024)\n• Creatives Committee member, Computer Engineering Student Organization (2024 to present)' },
+    { w: ['award', 'awards', 'achievement', 'achievements', 'won', 'win', 'champion', 'honor', 'honors', 'capstone', 'recognition', 'accomplishment', 'accomplishments'], boost: 1,
+      a: 'Awards and recognition:\n• Champion, Database Race Competition\n• Best Capstone Project (Top 5), Grade 12, Rogationist College\n• Honor student, Rogationist College' },
+    { w: ['certification', 'certifications', 'certificate', 'certificates', 'training', 'trainings', 'cisco', 'microchip', 'first aid', 'cpr', 'drrm', 'courses'],
+      a: 'Training and certificates:\n• Cisco Networking Academy: Introduction to Networks\n• Microchip University: Embedded Systems and PIC Programming\n• First Aid, CPR and DRRM training\nShe also plans to start Azure Fundamentals (AZ-900) in 2027.' },
+    { w: ['hire', 'hiring', 'internship', 'intern', 'job', 'available', 'availability', 'opportunity', 'opportunities', 'work with', 'collaborate', 'collaboration', 'freelance', 'open to'], boost: 2,
+      a: 'Jazzmin is open to projects, collaborations and opportunities in embedded systems, IoT and web development. The best way to reach her is the message form at the bottom of this page, or ' + MY_EMAIL + '.' },
+    { w: ['resume', 'cv', 'curriculum'], boost: 3,
+      a: 'A résumé isn’t posted on this page. You can ask Jazzmin for it through the message form below or at ' + MY_EMAIL + '.' },
+    { w: ['phone', 'number', 'call', 'mobile', 'whatsapp', 'viber'], boost: 3,
+      a: 'No phone number is listed on this site. You can reach Jazzmin through the message form below or at ' + MY_EMAIL + '.' },
+    { w: ['social', 'socials', 'github', 'linkedin', 'facebook', 'instagram', 'fb', 'ig', 'links', 'profile', 'follow'], boost: 2,
+      a: 'Find Jazzmin online:\n• GitHub: github.com/jazzminandres\n• LinkedIn: linkedin.com/in/jazzminandres\n• Facebook: facebook.com/jracandres\n• Instagram: instagram.com/jracandres' },
+    { w: ['contact', 'email', 'e mail', 'reach', 'message', 'get in touch', 'talk', 'mail', 'write'], boost: 1,
+      a: 'You can email Jazzmin at ' + MY_EMAIL + ', or use the message form at the bottom of this page. It sends your note straight to her inbox, and she’ll reply to the email you enter.' }
+  ];
+  function normQ(s) {
+    s = String(s).toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return ' ' + s.replace(/[^a-z0-9+# ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  function localAnswer(q) {
+    var nq = normQ(q), best = null, bestScore = 0;
+    KB.forEach(function (e) {
+      var score = 0;
+      e.w.forEach(function (kw) {
+        var hit = kw.length <= 3 ? nq.indexOf(' ' + kw + ' ') > -1 : nq.indexOf(' ' + kw) > -1;
+        if (hit) score += kw.split(' ').length + 1;
+      });
+      if (score > 0) score += (e.boost || 0);
+      if (score > bestScore) { best = e; bestScore = score; }
+    });
+    if (best) return { text: best.a, chips: !!best.chips };
+    return { text: 'I’m not sure about that one. I can help with Jazzmin’s projects, skills, education, roles, awards and contact details. For anything else, send her a message through the form at the bottom of this page.', chips: true };
+  }
+
+  /* ----- chat window ----- */
   var chat = document.getElementById('chat'), fab = document.getElementById('chatFab'), log = document.getElementById('chatLog');
   var cform = document.getElementById('chatForm'), cinput = document.getElementById('chatInput'), csend = document.getElementById('chatSend');
-  var history = [], busy = false, samplePromise = null;
-  function addMsg(who, text) { var d = document.createElement('div'); d.className = 'cm ' + who; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  var history = [], busy = false, samplePromise = null, endpointDown = false;
+  function scrollDown() { log.scrollTop = log.scrollHeight; }
+  function addMsg(who, text) { var d = document.createElement('div'); d.className = 'cm ' + who; d.textContent = text; log.appendChild(d); scrollDown(); return d; }
+  function addTyping() { var d = document.createElement('div'); d.className = 'cm bot typing'; d.setAttribute('aria-label', 'Typing'); d.innerHTML = '<span></span><span></span><span></span>'; log.appendChild(d); scrollDown(); return d; }
+  function addChips() {
+    var w = document.createElement('div'); w.className = 'chat-chips';
+    SUGGEST.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', function () { send(t === 'Experience' ? 'What is her experience?' : t === 'Contact' ? 'How can I contact her?' : 'Tell me about her ' + t.toLowerCase()); });
+      w.appendChild(b);
+    });
+    log.appendChild(w); scrollDown();
+  }
+  function clearChips() { log.querySelectorAll('.chat-chips').forEach(function (n) { n.remove(); }); }
   function getSample() {
     if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(function () { return null; }) : Promise.resolve(null);
     return samplePromise;
   }
-  function ask() {
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function ask(q) {
     return getSample().then(function (sample) {
       if (sample) {
         var convo = history.slice(-8).map(function (m) { return (m.role === 'user' ? 'Visitor: ' : 'Assistant: ') + m.content; }).join('\n');
-        return sample(SYSTEM + '\n\nConversation so far:\n' + convo + '\n\nWrite only the assistant’s next reply.', { cache: false }).then(function (r) { return r.text; });
+        return sample(SYSTEM + '\n\nConversation so far:\n' + convo + '\n\nWrite only the assistant’s next reply.', { cache: false })
+          .then(function (r) { return { text: r.text }; });
       }
-      if (AI_ENDPOINT) {
+      if (AI_ENDPOINT && !endpointDown) {
         return fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-8) }) })
-          .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); }).then(function (j) { return j.reply; });
+          .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+          .then(function (j) { if (!j.reply) throw new Error('empty'); return { text: j.reply }; });
       }
-      throw new Error('not-connected');
+      throw new Error('local');
+    }).catch(function (err) {
+      if (err && err.message !== 'local') endpointDown = true;
+      var r = localAnswer(q);
+      return wait(500 + Math.min(900, r.text.length * 4)).then(function () { return r; });
     });
   }
+  function send(q) {
+    if (!q || busy) return;
+    busy = true; csend.disabled = true; clearChips();
+    addMsg('me', q); history.push({ role: 'user', content: q });
+    var typing = addTyping();
+    ask(q).then(function (r) {
+      var text = (r.text || '').trim() || 'Sorry, I couldn’t come up with an answer.';
+      typing.remove(); addMsg('bot', text); history.push({ role: 'assistant', content: text });
+      if (r.chips) addChips();
+    }).then(function () { busy = false; csend.disabled = false; scrollDown(); if (window.matchMedia('(hover: hover)').matches) cinput.focus(); });
+  }
   function openChat(open) {
-    chat.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    chat.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); fab.classList.toggle('is-open', open);
     if (open) {
-      if (!log.children.length) addMsg('bot', 'Hi! Ask me anything about Jazzmin’s projects, skills or experience.');
-      cinput.focus();
+      if (!log.children.length) { addMsg('bot', 'Hi! Ask me anything about Jazzmin’s projects, skills or experience.'); addChips(); }
+      scrollDown();
+      if (window.matchMedia('(hover: hover)').matches) cinput.focus();
     }
   }
   fab.addEventListener('click', function () { openChat(chat.hidden); });
@@ -612,19 +759,9 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
   cform.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = cinput.value.trim();
-    if (!q || busy) return;
-    busy = true; csend.disabled = true; cinput.value = '';
-    addMsg('me', q); history.push({ role: 'user', content: q });
-    var pending = addMsg('bot', '…');
-    ask().then(function (text) {
-      text = (text || '').trim() || 'Sorry, I couldn’t come up with an answer.';
-      pending.textContent = text; history.push({ role: 'assistant', content: text });
-    }).catch(function (err) {
-      history.pop();
-      pending.textContent = (err && err.message === 'not-connected')
-        ? 'The assistant isn’t connected yet. You can email me at ' + MY_EMAIL + '.'
-        : 'Something went wrong. Please try again in a moment, or email ' + MY_EMAIL + '.';
-    }).then(function () { busy = false; csend.disabled = false; log.scrollTop = log.scrollHeight; cinput.focus(); });
+    if (!q) return;
+    cinput.value = '';
+    send(q);
   });
 })();
 </script>
