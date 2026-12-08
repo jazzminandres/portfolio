@@ -485,7 +485,7 @@ footer{padding-top:48px;display:flex;flex-wrap:wrap;justify-content:space-betwee
   for (var s = 0; s < total; s++) {
     var sl = document.createElement('label');
     sl.className = 'slide';
-    sl.innerHTML = '<img alt="Album photo ' + (s + 1) + '" hidden><span class="slot" aria-hidden="true"><b>+</b>Add photo ' + (s + 1) + '</span><input class="sr" type="file" accept="image/*" data-pick aria-label="Add album photo ' + (s + 1) + '">';
+    sl.innerHTML = '<img alt="' + (s + 1) + '" hidden><span class="slot" aria-hidden="true"><b>+</b> ' + (s + 1) + '</span><input class="sr" type="file" accept="image/*" data-pick >';
     track.appendChild(sl); slides.push(sl);
     var d = document.createElement('i'); dotsEl.appendChild(d); dots.push(d);
   }
